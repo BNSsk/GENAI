@@ -1,0 +1,144 @@
+## What the error means
+
+> **“The outgoing inventory transaction could not be costed because a perpetual average cost was not found.”**
+
+When Oracle receives an *outgoing* (issue, sale, return, etc.) transaction it looks for a **cost layer** that can be used to value the quantity being removed.  
+If the item has **no existing cost layer** (i.e., the system has never seen a cost for that item) the transaction cannot be costed and the error is thrown.
+
+Typical reasons why the cost layer is missing
+
+| Reason | Why it happens | Typical scenario |
+|--------|----------------|------------------|
+| **First receipt had no cost** | The very first inbound transaction for the item was entered without a cost (e.g., a “receipt” or “purchase” that omitted the cost field). | New item introduced into the system; cost was entered later. |
+| **Cost component mapping missing** | The item’s cost profile is missing a default cost component (e.g., `DEFAULT_COST_COMPONENT`). | Cost component mapping was never set up or was deleted. |
+| **Cost distribution not run** | The cost distribution job (or manual run) that creates the average‑cost layer never executed for the item. | The job was skipped, failed, or never scheduled. |
+| **Item is not cost‑accounted** | The item is not marked as “Cost‑Accounted” in the item master. | Item was created as a non‑cost item by mistake. |
+
+---
+
+## Step‑by‑step troubleshooting
+
+> **Goal:** Create a valid perpetual average cost layer so that outgoing transactions can be costed.
+
+### 1. Verify the item’s cost status
+
+| Transaction | Menu | What to check |
+|-------------|------|---------------|
+| Item master | **Inventory → Item Master → Item** | *Cost‑Accounted* flag = **Yes** |
+| Cost profile | **Inventory → Cost → Cost Profile** | Item is assigned a valid cost profile. |
+
+If the item is *not* cost‑accounted, set it to cost‑accounted and re‑run the cost distribution.
+
+---
+
+### 2. Check for an existing cost layer
+
+| Transaction | Menu | What to look for |
+|-------------|------|------------------|
+| Cost layers | **Inventory → Cost → Cost Layers** | Search for the item. If nothing appears, the layer is missing. |
+
+If a layer exists but has **zero quantity** or **zero cost**, it is still considered “missing” for costing purposes.
+
+---
+
+### 3. Ensure a **default cost component** exists
+
+The system needs a default cost component to create the average cost.  
+If it’s missing, you’ll see the same error.
+
+**Create / verify the default component**
+
+1. **Navigate**: `Inventory → Cost → Cost Component Mappings → Cost Component Codes`.
+2. **Add a new entry** (or verify the existing one):
+   - **Cost Component Source**: *Predefined*
+   - **Set Name**: *Common Set*
+   - **Cost Component Code**: `DEFAULT_COST_COMPONENT`
+   - **Default Cost Element**: e.g., `COST_OF_GOODS_SOLD` (or the element you use for inventory valuation).
+
+3. **Save** the mapping.
+
+> *Tip:* If you already have a mapping but it’s not set as the **default**, edit it and tick *Default*.
+
+---
+
+### 4. Create a **starting cost layer** (if none exists)
+
+If the first receipt had no cost, you must create a cost layer manually.
+
+**Option A – Create an initial receipt with cost**
+
+1. **Create a new receipt** for the item (any quantity is fine).
+2. **Enter a cost** (the cost you want to start with).
+3. **Post** the transaction.  
+   This will automatically generate the first cost layer.
+
+**Option B – Use a “Miscellaneous Issue” (only if you cannot create a receipt)**
+
+1. **Create a Miscellaneous Issue** for the item.
+2. **Enter the quantity** you want to use to establish the cost.
+3. **Set the cost** to the desired starting cost.
+4. **Post** the transaction.
+
+> *Caution:* The Miscellaneous Issue is a workaround; it’s better to have a real receipt with cost.
+
+---
+
+### 5. Run the **Cost Distribution** program
+
+The distribution program consolidates receipt costs into an average cost layer.
+
+1. **Navigate**: `Inventory → Cost → Cost Processor → Create Cost Accounting Distributions`.
+2. **Select** the item (or all items) and run the job.
+3. **Verify** that a cost layer now appears for the item.
+
+---
+
+### 6. Re‑attempt the outgoing transaction
+
+Once a valid cost layer exists, the outgoing transaction should post without the error.
+
+---
+
+## Quick checklist
+
+| Step | Action | Tool / Menu |
+|------|--------|-------------|
+| 1 | Confirm item is cost‑accounted | Inventory → Item Master |
+| 2 | Verify cost profile | Inventory → Cost → Cost Profile |
+| 3 | Ensure default cost component exists | Inventory → Cost → Cost Component Mappings |
+| 4 | Create a cost layer (receipt or misc. issue) | Inventory → Receipt / Misc. Issue |
+| 5 | Run cost distribution | Inventory → Cost → Cost Processor |
+| 6 | Post outgoing transaction again | Inventory → Issue / Sale |
+
+---
+
+## Common pitfalls & quick fixes
+
+| Issue | Fix |
+|-------|-----|
+| **Cost component mapping deleted** | Re‑create `DEFAULT_COST_COMPONENT` mapping. |
+| **Distribution job failed** | Check job logs for errors; re‑run; ensure all prerequisites are met. |
+| **Item flagged “Non‑Cost”** | Change to “Cost‑Accounted” in the item master. |
+| **Cost layer exists but has 0 quantity** | Delete the layer and recreate it with a real cost. |
+
+---
+
+## Oracle Notes & References
+
+| Note | Summary |
+|------|---------|
+| **Note 2242665.1** | Explains why the error occurs and the need for a cost layer. |
+| **Note 2019261.1** | Details steps to recreate missing cost layers and rerun distributions. |
+| **Internal Documentation** | “Cost Component Mappings” – how to set default cost component. |
+
+---
+
+### TL;DR
+
+1. **Make sure the item is cost‑accounted** and has a cost profile.  
+2. **Create a default cost component** (`DEFAULT_COST_COMPONENT`).  
+3. **Generate a first cost layer** (receipt with cost or misc. issue).  
+4. **Run the cost distribution**.  
+5. **Retry the outgoing transaction** – it should now post successfully.  
+
+If you follow these steps, the “perpetual average cost not found” error will disappear. Happy costing!

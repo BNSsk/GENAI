@@ -1,0 +1,45 @@
+document: Confidential- Oracle Internal  
+1. ERROR : “The outgoing inventory transaction could not be costed because a perpetual average cost was not 
+found”  tgoing inventory 
+transaction could not be costed because there is no layer cost.." <Note 2242665.1>------------
+relevance_score: 0.5905013084411621------------
+index: 1------------
+embedding: None------------
+document: Confidential- Oracle Internal  
+1. ERROR : “The outgoing inventory transaction could not be costed because a perpetual average cost was not 
+found”  SOLUTION : There are a few initial receipt transactions that did not come with a cost. Typically, initial 
+receipts should have their own cost so as to establish the starting perpetual average cost. If the first 
+transaction for an item is received with no cost, to identify a starting perpetual average cost for the 
+item, Costing provides a way for us------------
+relevance_score: 0.5794472694396973------------
+index: 2------------
+embedding: None------------
+document: Confidential- Oracle Internal  
+1. ERROR : “The outgoing inventory transaction could not be costed because a perpetual average cost was not 
+found”   to repeat for all Component Groups being used for all the perpetual average costed 
+items. 
+6. Rerun the Create Cost Accounting Distributions program. 
+reference <Note 2019261.1> 
+Cost Processor Errors : "The incoming inventory Transaction Could not be costed because an 
+existing layer cost was not found to use as the actual cost of the item" "The ou------------
+relevance_score: 0.5216687321662903------------
+index: 6------------
+embedding: None------------
+document: Confidential- Oracle Internal  
+1. ERROR : “The outgoing inventory transaction could not be costed because a perpetual average cost was not 
+found”  e Cost Component Mappings and click the Go to Task icon. 
+3. Search for the Component Group used by the item's cost profile. 
+4. In the Cost Component Codes tab, click the Add icon and enter: 
+-Cost Component Source = Predefined 
+-Set Name = Common Set 
+-Cost Component Code = DEFAULT_COST_COMPONENT 
+-Set the desired default Cost Element. 
+5. Make sure------------
+relevance_score: 0.514102041721344------------
+index: 5------------
+embedding: None------------
+document: 21. Error : A perpetual average cost is required to cost the outgoing inventory transaction  e, you may perform a 
+Miscellaneous Issue transaction to balance out inventory.------------
+relevance_score: 0.5106688141822815------------
+index: 0------------
+embedding: None------------

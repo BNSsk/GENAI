@@ -1,0 +1,24 @@
+2. ERROR: “The incoming inventory transaction could not be costed because an existing layer cost 
+was not found to use as the actual cost of the item”
+Solution: 
+1. Review the transaction details as shown in the "review cost accounting processes" page against 
+this error. Query by the latest create cost accounting process' request-id 
+2. For a miscellaneous receipt transaction, XYZ is entered as use item cost but there is no existing 
+cost for this item in the system. Hence the error. 
+3. If this is the first transaction for this item then there will not be any existing cost to be used. If you 
+will have other transactions later on such as PO 
+receipts for this item in the same Valuation, when 
+that is costed the current transactions will be costed too so there is no need for anything to do now 
+and when those transactions arrive to be costed, the existing transactions will be costedConfidential- Oracle Internal  
+automatically with that cost. 
+4. Or create a cost of this item by using steps below: 
+a. create a new misc receipt but make sure that a cost is entered for this item while creating the 
+misc receipt. for example,with a qty 
+of 1. Use the same INV org, sub-inventory, etc that was used in 
+the earlier transaction. The transaction bringing the cost must be created in the same valuation unit. 
+b. Run cost processor and it will use the cost entered. Once both transactions are costed, you can 
+issue out the same qty as in step A so that the qty on hand is brought back to the correct level. 
+Cost Processor Errors : "The incoming inventory Transaction Could not be costed because an 
+existing layer cost was not found to use
+ as the actual cost of the item" "The outgoing inventory 
+transaction could not be costed because there is no layer cost.." <Note 2242665.1>

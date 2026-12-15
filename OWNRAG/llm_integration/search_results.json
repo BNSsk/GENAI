@@ -1,0 +1,182 @@
+[
+    {
+        "id": "91",
+        "score": 0.699589252,
+        "question": "21. Error : A perpetual average cost is required to cost the outgoing inventory transaction",
+        "chunk_text": "e, you may perform a \nMiscellaneous Issue transaction to balance out inventory.",
+        "document_id": null,
+        "chunk_index": 3,
+        "total_chunks": 3
+    },
+    {
+        "id": "5",
+        "score": 0.697982371,
+        "question": "Confidential- Oracle Internal  \n1. ERROR : “The outgoing inventory transaction could not be costed because a perpetual average cost was not \nfound”",
+        "chunk_text": "tgoing inventory \ntransaction could not be costed because there is no layer cost..\" <Note 2242665.1>",
+        "document_id": null,
+        "chunk_index": 5,
+        "total_chunks": 5
+    },
+    {
+        "id": "1",
+        "score": 0.696086884,
+        "question": "Confidential- Oracle Internal  \n1. ERROR : “The outgoing inventory transaction could not be costed because a perpetual average cost was not \nfound”",
+        "chunk_text": "SOLUTION : There are a few initial receipt transactions that did not come with a cost. Typically, initial \nreceipts should have their own cost so as to establish the starting perpetual average cost. If the first \ntransaction for an item is received with no cost, to identify a starting perpetual average cost for the \nitem, Costing provides a way for us",
+        "document_id": null,
+        "chunk_index": 1,
+        "total_chunks": 5
+    },
+    {
+        "id": "89",
+        "score": 0.676424,
+        "question": "21. Error : A perpetual average cost is required to cost the outgoing inventory transaction",
+        "chunk_text": "SOLUTION : Run the following query to get the list of partially costed transactions which are leading \nto this error \nSELECT * FROM fusion.cst_transactions WHERE cost_status ='P' AND COST_ORG_ID =<<cost org>> \nAND COST_BOOK_ID=<<Cost book>> \nThe count in the error and query results count will match. \nAnalyze the reason for transaction which remain in partially costed. Potential reason could be that itConfi",
+        "document_id": null,
+        "chunk_index": 1,
+        "total_chunks": 3
+    },
+    {
+        "id": "90",
+        "score": 0.674583912,
+        "question": "21. Error : A perpetual average cost is required to cost the outgoing inventory transaction",
+        "chunk_text": "dential- Oracle Internal  \nis not able to identify layer with appropriate cost. \nIf this is the cause, following action plan may be applied \n1. Create a Miscellaneous Receipt transaction for the same valuation unit with a transaction_date \nprior to above transaction date and with appropriate cost. 2. Rerun all cost processes and recheck if \nthe above above transaction is costed. 3. After confirming the sam",
+        "document_id": null,
+        "chunk_index": 2,
+        "total_chunks": 3
+    },
+    {
+        "id": "3",
+        "score": 0.646162093,
+        "question": "Confidential- Oracle Internal  \n1. ERROR : “The outgoing inventory transaction could not be costed because a perpetual average cost was not \nfound”",
+        "chunk_text": "e Cost Component Mappings and click the Go to Task icon. \n3. Search for the Component Group used by the item's cost profile. \n4. In the Cost Component Codes tab, click the Add icon and enter: \n-Cost Component Source = Predefined \n-Set Name = Common Set \n-Cost Component Code = DEFAULT_COST_COMPONENT \n-Set the desired default Cost Element. \n5. Make sure",
+        "document_id": null,
+        "chunk_index": 3,
+        "total_chunks": 5
+    },
+    {
+        "id": "4",
+        "score": 0.645347118,
+        "question": "Confidential- Oracle Internal  \n1. ERROR : “The outgoing inventory transaction could not be costed because a perpetual average cost was not \nfound”",
+        "chunk_text": " to repeat for all Component Groups being used for all the perpetual average costed \nitems. \n6. Rerun the Create Cost Accounting Distributions program. \nreference <Note 2019261.1> \nCost Processor Errors : \"The incoming inventory Transaction Could not be costed because an \nexisting layer cost was not found to use as the actual cost of the item\" \"The ou",
+        "document_id": null,
+        "chunk_index": 4,
+        "total_chunks": 5
+    },
+    {
+        "id": "2",
+        "score": 0.625195503,
+        "question": "Confidential- Oracle Internal  \n1. ERROR : “The outgoing inventory transaction could not be costed because a perpetual average cost was not \nfound”",
+        "chunk_text": "ers to designate a default cost element with zero cost so that \nthese transactions can get processed at $0 cost. This is accomplished by leveraging the default cost \ncomponent mapping in the Manage Cost Component Mappings setup \nSetting Up Default Cost Component \n1. Navigate to Setup and Maintenance and go to the All Tasks tab. \n2. Search Name = Manag",
+        "document_id": null,
+        "chunk_index": 2,
+        "total_chunks": 5
+    },
+    {
+        "id": "10",
+        "score": 0.610226631,
+        "question": "2. ERROR: “The incoming inventory transaction could not be costed because an existing layer cost \nwas not found to use as the actual cost of the item”",
+        "chunk_text": "oming inventory Transaction Could not be costed because an \nexisting layer cost was not found to use as the actual cost of the item\" \"The outgoing inventory \ntransaction could not be costed because there is no layer cost..\" <Note 2242665.1>",
+        "document_id": null,
+        "chunk_index": 5,
+        "total_chunks": 5
+    },
+    {
+        "id": "75",
+        "score": 0.596595287,
+        "question": "13. ERROR : \"Distributions were not created for the COGS transaction\"",
+        "chunk_text": " not found to use as the actual cost of the item\" \"The outgoing inventory transaction \ncould not be costed because there is no layer cost..\" <Note 2242665.1>",
+        "document_id": null,
+        "chunk_index": 3,
+        "total_chunks": 3
+    },
+    {
+        "id": "7",
+        "score": 0.590709686,
+        "question": "2. ERROR: “The incoming inventory transaction could not be costed because an existing layer cost \nwas not found to use as the actual cost of the item”",
+        "chunk_text": " is the first transaction for this item then there will not be any existing cost to be used. If you \nwill have other transactions later on such as PO receipts for this item in the same Valuation, when \nthat is costed the current transactions will be costed too so there is no need for anything to do now \nand when those transactions arrive to be cost",
+        "document_id": null,
+        "chunk_index": 2,
+        "total_chunks": 5
+    },
+    {
+        "id": "52",
+        "score": 0.586131096,
+        "question": "10. ERROR \"The transfer receipt cannot be costed until the issue transaction is fully processed \nwith sufficient on-hand quantity\"",
+        "chunk_text": "ot complete. The Transaction Errors tab will have warning type of \nmessage :\"Issue transaction is fully costed but not yet fully depleted due to unresolved negative \ninventory quantities\" \nThis error happens when the cost profile linked to the item and the valuation unit ( Asset or \nExpense) does not have on hand. This on hand calculation is different from Inventory O",
+        "document_id": null,
+        "chunk_index": 8,
+        "total_chunks": 9
+    },
+    {
+        "id": "48",
+        "score": 0.56018734,
+        "question": "10. ERROR \"The transfer receipt cannot be costed until the issue transaction is fully processed \nwith sufficient on-hand quantity\"",
+        "chunk_text": "tory\" \nb. when cost profile option is ALWAYS : System processes the issue transaction based on the current \ninventory cost of the item even if it cant find a depletion layer to fulfill the issue and raises a warning \nmessage: \"\"Issue transaction is fully costed but not yet fully depleted due to unresolved negative \ninventory quantities\". After costing the transaction ",
+        "document_id": null,
+        "chunk_index": 4,
+        "total_chunks": 9
+    },
+    {
+        "id": "6",
+        "score": 0.559387207,
+        "question": "2. ERROR: “The incoming inventory transaction could not be costed because an existing layer cost \nwas not found to use as the actual cost of the item”",
+        "chunk_text": "Solution: \n1. Review the transaction details as shown in the \"review cost accounting processes\" page against \nthis error. Query by the latest create cost accounting process' request-id \n2. For a miscellaneous receipt transaction, XYZ is entered as use item cost but there is no existing \ncost for this item in the system. Hence the error. \n3. If this",
+        "document_id": null,
+        "chunk_index": 1,
+        "total_chunks": 5
+    },
+    {
+        "id": "60",
+        "score": 0.557312489,
+        "question": "Confidential- Oracle Internal  \n \n12.ERROR: \"The receipt is missing a cost\"",
+        "chunk_text": " to proceed. Once these are \nprocessed, the material can be issued out if it is in the same valuation unit to maintain onhand \nbalance. Or may be review further on how these transactions were created in inventory when no \nonhand was available. The inventory organization level setup for \"allow negative onhand\" does not \nstop transactions from processing in inventory because at the org level the item might have onhand \nand ",
+        "document_id": null,
+        "chunk_index": 5,
+        "total_chunks": 17
+    },
+    {
+        "id": "9",
+        "score": 0.557053089,
+        "question": "2. ERROR: “The incoming inventory transaction could not be costed because an existing layer cost \nwas not found to use as the actual cost of the item”",
+        "chunk_text": "t was used in \nthe earlier transaction. The transaction bringing the cost must be created in the same valuation unit. \nb. Run cost processor and it will use the cost entered. Once both transactions are costed, you can \nissue out the same qty as in step A so that the qty on hand is brought back to the correct level. \nCost Processor Errors : \"The inc",
+        "document_id": null,
+        "chunk_index": 4,
+        "total_chunks": 5
+    },
+    {
+        "id": "46",
+        "score": 0.553473532,
+        "question": "10. ERROR \"The transfer receipt cannot be costed until the issue transaction is fully processed \nwith sufficient on-hand quantity\"",
+        "chunk_text": "ory on-hand is not available in costing to complete cost processing. This is mainly seen \nfor inventory depletion transactions like : miscellaneous issue, sales order issues, sales order picks \nresulting in a move order, subinventory transfers and interorg transfer:issue leg \nThe cost profile option, \"Process Negative Quantity\" will determine whether it is error# 7 or",
+        "document_id": null,
+        "chunk_index": 2,
+        "total_chunks": 9
+    },
+    {
+        "id": "43",
+        "score": 0.549462318,
+        "question": "9.ERROR: \"Issue transaction was processed to zero quantity with remaining quantities put on hold\"",
+        "chunk_text": "inked to the item and the valuation unit ( Asset or \nExpense) does not have on hand. This on hand calculation is different from Inventory Onhand -> \nItem On hand Quantities Detail page. \nReview following note to confirm the issue is not related to Asset/expense flag on the subinventory : \n\"Issue transaction was put on hold to avoid generating negative inventory\" \nCST_QTYFL_NEVER_PENDING <Note 2187643",
+        "document_id": null,
+        "chunk_index": 8,
+        "total_chunks": 9
+    },
+    {
+        "id": "32",
+        "score": 0.544009686,
+        "question": "8. ERROR: \"Issue transaction is fully costed but not yet fully depleted due to unresolved negative \ninventory quantities\"",
+        "chunk_text": "of transfers like the Receipt of the transfer or \nWIP return etc will not be Processed and the cost status will be \"not processed\" with error message : \n\"The transfer receipt cannot be costed until the issue transaction is fully processed with sufficient \non-hand quantity.” or \"The in-transit receipt does not have an issue cost\" or just \" The Receipt is \nmissing a cost\" \nIn th",
+        "document_id": null,
+        "chunk_index": 6,
+        "total_chunks": 9
+    },
+    {
+        "id": "74",
+        "score": 0.541956425,
+        "question": "13. ERROR : \"Distributions were not created for the COGS transaction\"",
+        "chunk_text": " also not costed due to \nno actual cost found . \nReview below notes for more information related to the error : \nCost Processor Errors : \"Distributions Were Not Created For The COGS Transaction\" \"The outgoing \ninventory transaction could not be costed because there is no layer cost for the item\" <Note \n2374018.1> \nCost Processor Errors : \"The incoming inventory Transaction Could not be costed because an existing \nlayer cost was",
+        "document_id": null,
+        "chunk_index": 2,
+        "total_chunks": 3
+    }
+]

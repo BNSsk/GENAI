@@ -1,0 +1,7 @@
+create embeddings with question separate and answer separate but make sure to add metadata in such a way where parent id & index should be mentioned in every chunk
+
+after retrieval and reranking we should extract the top question ID 
+
+extracta all the chunks from the vector DB using question id sort them using the index
+
+concantenated text should be sent to the document
